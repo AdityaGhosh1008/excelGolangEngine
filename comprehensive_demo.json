@@ -1,0 +1,497 @@
+{
+    "filename": "comprehensive_demo.xlsx",
+    "data": {
+        "report_title": "Q1 2024 Sales Performance Report",
+        "generated_by": "Golang Rule Engine",
+        "inventory": [
+            {
+                "sku": "LPT-001",
+                "product": "Laptop Pro X",
+                "stock": 45,
+                "price": 1200
+            },
+            {
+                "sku": "LPT-002",
+                "product": "Laptop Air",
+                "stock": 32,
+                "price": 999
+            },
+            {
+                "sku": "MON-010",
+                "product": "4K Monitor",
+                "stock": 18,
+                "price": 450
+            },
+            {
+                "sku": "KBD-001",
+                "product": "Mech Keyboard",
+                "stock": 120,
+                "price": 150
+            },
+            {
+                "sku": "MSE-001",
+                "product": "Wireless Mouse",
+                "stock": 200,
+                "price": 50
+            }
+        ],
+        "sales": [
+            {
+                "date": "2024-01-05",
+                "region": "North",
+                "product": "Laptop Pro X",
+                "quantity": 2,
+                "amount": 2400
+            },
+            {
+                "date": "2024-01-08",
+                "region": "South",
+                "product": "4K Monitor",
+                "quantity": 5,
+                "amount": 2250
+            },
+            {
+                "date": "2024-01-12",
+                "region": "East",
+                "product": "Mech Keyboard",
+                "quantity": 10,
+                "amount": 1500
+            },
+            {
+                "date": "2024-01-15",
+                "region": "North",
+                "product": "Wireless Mouse",
+                "quantity": 15,
+                "amount": 750
+            },
+            {
+                "date": "2024-01-20",
+                "region": "West",
+                "product": "Laptop Air",
+                "quantity": 1,
+                "amount": 999
+            },
+            {
+                "date": "2024-01-22",
+                "region": "South",
+                "product": "Laptop Pro X",
+                "quantity": 3,
+                "amount": 3600
+            },
+            {
+                "date": "2024-01-25",
+                "region": "East",
+                "product": "Wireless Mouse",
+                "quantity": 8,
+                "amount": 400
+            },
+            {
+                "date": "2024-01-28",
+                "region": "West",
+                "product": "4K Monitor",
+                "quantity": 2,
+                "amount": 900
+            }
+        ]
+    },
+    "actions": [
+        {
+            "type": "rename_sheet",
+            "params": {
+                "sheet": "Sheet1",
+                "name": "Dashboard"
+            }
+        },
+        {
+            "type": "create_sheet",
+            "params": {
+                "name": "SalesData"
+            }
+        },
+        {
+            "type": "create_sheet",
+            "params": {
+                "name": "Inventory"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "SalesData",
+                "cell": "A1",
+                "value": "Date"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "SalesData",
+                "cell": "B1",
+                "value": "Region"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "SalesData",
+                "cell": "C1",
+                "value": "Product"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "SalesData",
+                "cell": "D1",
+                "value": "Quantity"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "SalesData",
+                "cell": "E1",
+                "value": "Amount"
+            }
+        },
+        {
+            "type": "set_style",
+            "params": {
+                "sheet": "SalesData",
+                "cell": "A1",
+                "style": {
+                    "font_weight": "bold",
+                    "bg_color": "CCCCCC"
+                }
+            }
+        },
+        {
+            "type": "set_style",
+            "params": {
+                "sheet": "SalesData",
+                "cell": "B1",
+                "style": {
+                    "font_weight": "bold",
+                    "bg_color": "CCCCCC"
+                }
+            }
+        },
+        {
+            "type": "set_style",
+            "params": {
+                "sheet": "SalesData",
+                "cell": "C1",
+                "style": {
+                    "font_weight": "bold",
+                    "bg_color": "CCCCCC"
+                }
+            }
+        },
+        {
+            "type": "set_style",
+            "params": {
+                "sheet": "SalesData",
+                "cell": "D1",
+                "style": {
+                    "font_weight": "bold",
+                    "bg_color": "CCCCCC"
+                }
+            }
+        },
+        {
+            "type": "set_style",
+            "params": {
+                "sheet": "SalesData",
+                "cell": "E1",
+                "style": {
+                    "font_weight": "bold",
+                    "bg_color": "CCCCCC"
+                }
+            }
+        },
+        {
+            "type": "loop",
+            "params": {
+                "source": "sales",
+                "iterator": "sale",
+                "actions": [
+                    {
+                        "type": "set_value",
+                        "params": {
+                            "sheet": "SalesData",
+                            "cell": "A{{add .sale_index 2}}",
+                            "value": "{{.sale.date}}"
+                        }
+                    },
+                    {
+                        "type": "set_value",
+                        "params": {
+                            "sheet": "SalesData",
+                            "cell": "B{{add .sale_index 2}}",
+                            "value": "{{.sale.region}}"
+                        }
+                    },
+                    {
+                        "type": "set_value",
+                        "params": {
+                            "sheet": "SalesData",
+                            "cell": "C{{add .sale_index 2}}",
+                            "value": "{{.sale.product}}"
+                        }
+                    },
+                    {
+                        "type": "set_value",
+                        "params": {
+                            "sheet": "SalesData",
+                            "cell": "D{{add .sale_index 2}}",
+                            "value": "{{.sale.quantity}}"
+                        }
+                    },
+                    {
+                        "type": "set_value",
+                        "params": {
+                            "sheet": "SalesData",
+                            "cell": "E{{add .sale_index 2}}",
+                            "value": "{{.sale.amount}}"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "Inventory",
+                "cell": "A1",
+                "value": "SKU"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "Inventory",
+                "cell": "B1",
+                "value": "Product Name"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "Inventory",
+                "cell": "C1",
+                "value": "Stock Level"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "Inventory",
+                "cell": "D1",
+                "value": "Unit Price"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "Inventory",
+                "cell": "E1",
+                "value": "Total Value"
+            }
+        },
+        {
+            "type": "set_style",
+            "params": {
+                "sheet": "Inventory",
+                "cell": "A1",
+                "style": {
+                    "font_weight": "bold",
+                    "bg_color": "E0E0E0"
+                }
+            }
+        },
+        {
+            "type": "set_style",
+            "params": {
+                "sheet": "Inventory",
+                "cell": "B1",
+                "style": {
+                    "font_weight": "bold",
+                    "bg_color": "E0E0E0"
+                }
+            }
+        },
+        {
+            "type": "set_style",
+            "params": {
+                "sheet": "Inventory",
+                "cell": "C1",
+                "style": {
+                    "font_weight": "bold",
+                    "bg_color": "E0E0E0"
+                }
+            }
+        },
+        {
+            "type": "set_style",
+            "params": {
+                "sheet": "Inventory",
+                "cell": "D1",
+                "style": {
+                    "font_weight": "bold",
+                    "bg_color": "E0E0E0"
+                }
+            }
+        },
+        {
+            "type": "set_style",
+            "params": {
+                "sheet": "Inventory",
+                "cell": "E1",
+                "style": {
+                    "font_weight": "bold",
+                    "bg_color": "E0E0E0"
+                }
+            }
+        },
+        {
+            "type": "loop",
+            "params": {
+                "source": "inventory",
+                "iterator": "item",
+                "actions": [
+                    {
+                        "type": "set_value",
+                        "params": {
+                            "sheet": "Inventory",
+                            "cell": "A{{add .item_index 2}}",
+                            "value": "{{.item.sku}}"
+                        }
+                    },
+                    {
+                        "type": "set_value",
+                        "params": {
+                            "sheet": "Inventory",
+                            "cell": "B{{add .item_index 2}}",
+                            "value": "{{.item.product}}"
+                        }
+                    },
+                    {
+                        "type": "set_value",
+                        "params": {
+                            "sheet": "Inventory",
+                            "cell": "C{{add .item_index 2}}",
+                            "value": "{{.item.stock}}"
+                        }
+                    },
+                    {
+                        "type": "set_value",
+                        "params": {
+                            "sheet": "Inventory",
+                            "cell": "D{{add .item_index 2}}",
+                            "value": "{{.item.price}}"
+                        }
+                    },
+                    {
+                        "type": "set_formula",
+                        "params": {
+                            "sheet": "Inventory",
+                            "cell": "E{{add .item_index 2}}",
+                            "value": "C{{add .item_index 2}}*D{{add .item_index 2}}"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "Dashboard",
+                "cell": "B2",
+                "value": "{{.report_title}}"
+            }
+        },
+        {
+            "type": "set_style",
+            "params": {
+                "sheet": "Dashboard",
+                "cell": "B2",
+                "style": {
+                    "font_weight": "bold",
+                    "font_size": 16
+                }
+            }
+        },
+        {
+            "type": "merge_cell",
+            "params": {
+                "sheet": "Dashboard",
+                "cell": "B2",
+                "to_cell": "E2"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "Dashboard",
+                "cell": "B4",
+                "value": "Total Revenue"
+            }
+        },
+        {
+            "type": "set_formula",
+            "params": {
+                "sheet": "Dashboard",
+                "cell": "C4",
+                "value": "SUM(SalesData!E:E)"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "Dashboard",
+                "cell": "B5",
+                "value": "Total Units Sold"
+            }
+        },
+        {
+            "type": "set_formula",
+            "params": {
+                "sheet": "Dashboard",
+                "cell": "C5",
+                "value": "SUM(SalesData!D:D)"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "Dashboard",
+                "cell": "B6",
+                "value": "Inventory Valuation"
+            }
+        },
+        {
+            "type": "set_formula",
+            "params": {
+                "sheet": "Dashboard",
+                "cell": "C6",
+                "value": "SUM(Inventory!E:E)"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "Dashboard",
+                "cell": "B8",
+                "value": "Generated by"
+            }
+        },
+        {
+            "type": "set_value",
+            "params": {
+                "sheet": "Dashboard",
+                "cell": "C8",
+                "value": "{{.generated_by}}"
+            }
+        }
+    ]
+}
